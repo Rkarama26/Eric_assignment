@@ -1,0 +1,113 @@
+.view-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.view-overlay__cluster {
+  position: absolute;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  pointer-events: auto;
+}
+
+.view-overlay__drag-handle {
+  position: absolute;
+  inset: -8px -8px auto -8px;
+  height: 18px;
+  cursor: grab;
+  border-radius: 8px 8px 0 0;
+  touch-action: none;
+}
+
+.view-overlay__drag-handle:active {
+  cursor: grabbing;
+}
+
+.view-overlay__pip {
+  position: relative;
+  width: 220px;
+  height: 140px;
+  padding: 0;
+  border: 3px solid rgba(255, 255, 255, 0.85);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: #111827;
+  box-shadow: var(--shadow-overlay);
+  cursor: pointer;
+}
+
+.view-overlay__pip-hint {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  background: rgba(15, 17, 23, 0.55);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.view-overlay__pip:hover .view-overlay__pip-hint,
+.view-overlay__pip:focus-visible .view-overlay__pip-hint {
+  opacity: 1;
+}
+
+.zoom-control {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  background: rgba(15, 17, 23, 0.88);
+  border-radius: var(--radius-pill);
+  padding: 8px 6px;
+  box-shadow: var(--shadow-md);
+}
+
+.zoom-control button {
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.zoom-control__track {
+  width: 4px;
+  height: 72px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.15);
+  position: relative;
+}
+
+.zoom-control__thumb {
+  position: absolute;
+  left: 50%;
+  top: 35%;
+  transform: translate(-50%, -50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+@media (max-width: 640px) {
+  .view-overlay__pip {
+    width: 160px;
+    height: 104px;
+  }
+
+  .zoom-control__track {
+    height: 48px;
+  }
+}

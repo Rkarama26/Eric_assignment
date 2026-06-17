@@ -1,0 +1,220 @@
+.header-bar {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(280px, 1.4fr) minmax(180px, 1fr);
+  gap: 16px;
+  align-items: start;
+  padding: 18px 20px 12px;
+  position: relative;
+  z-index: 3;
+}
+
+.header-bar__left,
+.header-bar__center,
+.header-bar__right {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.header-bar__center {
+  align-items: center;
+}
+
+.header-bar__right {
+  align-items: flex-end;
+}
+
+.header-bar__status-pill,
+.header-bar__quick-goal,
+.header-bar__initiate,
+.telemetry-bar {
+  border-radius: var(--radius-pill);
+}
+
+.header-bar__status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--color-panel-soft);
+  padding: 10px 14px 10px 18px;
+  box-shadow: var(--shadow-sm);
+  font-size: 14px;
+}
+
+.header-bar__status-pill strong {
+  font-weight: 700;
+}
+
+.header-bar__pause {
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 50%;
+  background: #111827;
+  color: #fff;
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.header-bar__quick-goal,
+.header-bar__initiate {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: none;
+  background: var(--color-panel-soft);
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+}
+
+.header-bar__initiate {
+  min-width: 140px;
+  justify-content: space-between;
+}
+
+.telemetry-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-panel);
+  color: var(--color-text-inverse);
+  padding: 12px 18px;
+  box-shadow: var(--shadow-md);
+  font-size: 13px;
+}
+
+.telemetry-bar__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.telemetry-bar__icon {
+  width: 16px;
+  height: 16px;
+  display: inline-block;
+}
+
+.telemetry-bar__icon--battery {
+  border: 2px solid currentColor;
+  border-radius: 3px;
+  position: relative;
+}
+
+.telemetry-bar__icon--battery::after {
+  content: '';
+  position: absolute;
+  right: -4px;
+  top: 4px;
+  width: 2px;
+  height: 6px;
+  background: currentColor;
+  border-radius: 1px;
+}
+
+.telemetry-bar__icon--signal {
+  background:
+    linear-gradient(to right, currentColor 0 3px, transparent 3px 5px) 0 100%/5px 40% no-repeat,
+    linear-gradient(to right, currentColor 0 3px, transparent 3px 5px) 6px 100%/5px 65% no-repeat,
+    linear-gradient(to right, currentColor 0 3px, transparent 3px 5px) 12px 100%/5px 100% no-repeat;
+}
+
+.telemetry-bar__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-success);
+}
+
+.telemetry-bar__dot--warning {
+  background: var(--color-warning);
+}
+
+.telemetry-bar__dot--error {
+  background: var(--color-danger);
+}
+
+.header-bar__view-label {
+  background: var(--color-panel);
+  color: var(--color-text-inverse);
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+.mode-toggle {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.mode-toggle__label {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--color-text-muted);
+  font-weight: 700;
+}
+
+.mode-toggle__options {
+  display: inline-flex;
+  background: var(--color-panel-soft);
+  border-radius: var(--radius-pill);
+  padding: 4px;
+  box-shadow: var(--shadow-sm);
+}
+
+.mode-toggle__options button {
+  border: none;
+  background: transparent;
+  color: var(--color-text);
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.mode-toggle__options button.is-active {
+  background: #111827;
+  color: #fff;
+}
+
+@media (max-width: 1100px) {
+  .header-bar {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .header-bar__center {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+}
+
+@media (max-width: 640px) {
+  .header-bar {
+    grid-template-columns: 1fr;
+    padding: 12px;
+  }
+
+  .header-bar__right {
+    align-items: stretch;
+  }
+
+  .mode-toggle {
+    align-items: stretch;
+  }
+
+  .telemetry-bar {
+    gap: 10px;
+    padding: 10px 12px;
+  }
+}
