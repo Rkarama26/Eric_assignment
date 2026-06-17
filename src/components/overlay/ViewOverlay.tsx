@@ -60,7 +60,7 @@ export function ViewOverlay({
         style={{ left: position.x, top: position.y }}
       >
         <div className="view-overlay__drag-handle" {...dragHandlers} aria-label="Drag preview" />
-
+        
         <ZoomControl zoom={zoom} onZoomIn={handleZoomIn} onZoomOut={handleZoomOut} />
 
         <button

@@ -3,6 +3,7 @@
   width: 100%;
   height: 100%;
   overflow: hidden;
+  cursor: grab;
   background: #111827;
   display: grid;
   place-items: center;
@@ -15,6 +16,7 @@
   object-fit: cover;
   transform-origin: center center;
   transition: transform 0.15s ease;
+  user-select: none;
 }
 
 .camera-view__fallback {
@@ -38,4 +40,8 @@
 .camera-view--compact .camera-view__video,
 .map-view--compact .map-view__image {
   object-fit: cover;
+}
+
+.map-view:active {
+  cursor: grabbing;
 }
