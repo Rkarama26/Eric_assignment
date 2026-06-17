@@ -69,7 +69,7 @@ export function MapView({ zoom, compact = false }: MapViewProps) {
       onPointerCancel={handlePointerUp}
     >
       <img
-        ref={imageRef}
+        ref={imageRef}  
         className="map-view__image"
         src={ASSETS.map}
         alt="Warehouse floorplan map"

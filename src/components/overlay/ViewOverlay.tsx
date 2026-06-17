@@ -2,9 +2,10 @@ import { useEffect, useRef } from 'react'
 import type { PrimaryView } from '../../types/dashboard'
 import { useDraggable } from '../../hooks/useDraggable'
 import { CameraView } from '../views/CameraView'
-import { MapView } from '../views/MapView'
+// import { MapView } from '../views/MapView'
 import { ZoomControl } from './ZoomControl'
 import './overlay.css'
+import { MapView3D } from '../views/MapView3D'
 
 interface ViewOverlayProps {
   primaryView: PrimaryView
@@ -61,7 +62,7 @@ export function ViewOverlay({
       >
         <div className="view-overlay__drag-handle" {...dragHandlers} aria-label="Drag preview" />
         
-        <ZoomControl zoom={zoom} onZoomIn={handleZoomIn} onZoomOut={handleZoomOut} />
+        {/* <ZoomControl zoom={zoom} onZoomIn={handleZoomIn} onZoomOut={handleZoomOut} /> */}
 
         <button
           type="button"
@@ -72,7 +73,7 @@ export function ViewOverlay({
           {thumbnailView === 'camera' ? (
             <CameraView zoom={1} compact />
           ) : (
-            <MapView zoom={1} compact />
+            <MapView3D zoom={1} compact />
           )}
           <span className="view-overlay__pip-hint">
             Click to enter {thumbnailView} view

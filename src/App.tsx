@@ -7,9 +7,9 @@ import { Sidebar } from './components/sidebar/Sidebar'
 import { HeaderBar } from './components/header/HeaderBar'
 import { ControlsPanel } from './components/controls/ControlsPanel'
 import { CameraView } from './components/views/CameraView'
-import { MapView } from './components/views/MapView'
 import { ViewOverlay } from './components/overlay/ViewOverlay'
 import './App.css'
+import { MapView3D } from './components/views/MapView3D'
 
 const DEFAULT_TELEMETRY: TelemetryState = {
   battery: 100,
@@ -52,7 +52,7 @@ function App() {
         primaryView === 'camera' ? (
           <CameraView zoom={zoom} />
         ) : (
-          <MapView zoom={zoom} />
+          <MapView3D zoom={zoom} />
         )
       }
       overlay={
