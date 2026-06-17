@@ -138,7 +138,7 @@ export function MapView3D({ zoom, compact = false }: MapView3DProps) {
 
       //  Cleanup function
       return () => {
-         cancelAnimationFrame(animationId);
+        // cancelAnimationFrame(animationId);
 
         controls.dispose();
         renderer.dispose();
@@ -156,7 +156,7 @@ export function MapView3D({ zoom, compact = false }: MapView3DProps) {
     }
   }, []);
 
-  //  Handle separately
+  //  Handle zoom separately
 //   useEffect(() => {
 //     if (!containerRef.current) return;
 
